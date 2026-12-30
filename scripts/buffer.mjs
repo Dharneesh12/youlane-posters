@@ -7,7 +7,7 @@ import { captionFor, nextTurn, problems, remember, root, today } from './lib.mjs
 const minute = 60000;
 
 /** One request to Buffer. Its errors can arrive with a normal 200 answer. */
-async function ask({ key, fetch }, query, variables) {
+export async function ask({ key, fetch }, query, variables) {
   const response = await fetch('https://api.buffer.com', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -30,7 +30,7 @@ export async function accounts(link) {
   return found;
 }
 
-async function upload({ key, org, fetch }, path) {
+export async function upload({ key, org, fetch }, path) {
   const file = readFileSync(root + path);
   const base64 = (text) => Buffer.from(text).toString('base64');
   const response = await fetch('https://uploads.buffer.com/uploads', {

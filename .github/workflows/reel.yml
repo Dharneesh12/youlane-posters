@@ -1,0 +1,28 @@
+name: Post a reel
+# The video and its caption wait in the "reels" release. Only ever started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: 'For example 01-first-star', required: true }
+      cover: { description: 'Cover picture, in milliseconds', default: '0' }
+permissions:
+  contents: read
+concurrency: reels
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    env:
+      NAME: ${{ inputs.name }}
+      COVER: ${{ inputs.cover }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: gh release download reels --pattern "$NAME.*" --dir reels
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: node scripts/reel.mjs "$NAME" "$COVER"
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          BUFFER_ORG: ${{ vars.BUFFER_ORG }}
+          BUFFER_CHANNEL: ${{ vars.BUFFER_CHANNEL }}
