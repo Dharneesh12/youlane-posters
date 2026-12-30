@@ -2,7 +2,7 @@
 // to Instagram, so no Meta developer account is needed.
 // Run with "whoami" to list the Instagram accounts a key can post to.
 import { readFileSync } from 'node:fs';
-import { captionFor, root } from './lib.mjs';
+import { captionFor, nextTurn, problems, remember, root, today } from './lib.mjs';
 
 const minute = 60000;
 
@@ -49,45 +49,68 @@ async function upload({ key, org, fetch }, path) {
   return json.id;
 }
 
-/** Sends one turn, or finds that an earlier run already did. */
-export async function sendWithBuffer({ link, turn, last, config, wait }) {
-  const { kind, poster } = turn;
-  const { posts, dailyPostingLimits: [limit] } = await ask(link, `query($org: OrganizationId!, $channel: ChannelId!) {
-    dailyPostingLimits(input: { channelIds: [$channel] }) { isAtLimit limit }
+const times = (posted) => Object.values(posted).flatMap((p) => [p.at, p.storyAt]).filter(Boolean).map(Date.parse);
+
+/**
+ * Lines up the coming hours in Buffer, which then posts on the minute, however
+ * late GitHub starts this. Changes `posted` and calls `save` after every one.
+ */
+export async function planWithBuffer({ link, queue, posted, config, now, save }) {
+  const { posts } = await ask(link, `query($org: OrganizationId!, $channel: ChannelId!) {
     posts(first: 50, input: { organizationId: $org, filter: { channelIds: [$channel] },
-      sort: [{ field: createdAt, direction: desc }] }) { edges { node { id text status createdAt } } } }`,
+      sort: [{ field: createdAt, direction: desc }] }) { edges { node { id text status createdAt dueAt error { message } } } } }`,
   { org: link.org, channel: link.channel });
+  const known = posts.edges.map((e) => e.node), gap = config.everyMinutes * minute;
+  const done = [], seen = new Set(Object.values(posted).flatMap((p) => [p.media, p.story]));
 
-  const caption = captionFor(poster, config);
-  const twin = posts.edges.map((e) => e.node).find((p) => p.status !== 'error' && (kind === 'post'
-    ? p.text.trim() === caption.trim()
-    : last && !p.text.trim() && Date.parse(p.createdAt) > last + minute)); // Stories have no words.
-  if (twin) return { ...turn, media: twin.id, found: true };
-  if (limit?.isAtLimit) return { skipped: `The limit of ${limit.limit} a day is used up. Trying again later.` };
+  for (;;) {
+    const last = Math.max(0, ...times(posted));
+    const ahead = times(posted).filter((t) => t > now.getTime()).length;
+    const slot = new Date(Math.max(now.getTime() + 2 * minute, last + gap));
+    // The free plan holds 10 waiting posts.
+    if (ahead >= 8 || slot - now > 4 * 60 * minute) break;
+    const turn = nextTurn(queue, posted, today(config.timezone, slot));
+    if (!turn) break;
+    const { kind, poster } = turn, caption = captionFor(poster, config);
+    const wrong = problems(poster);
+    if (wrong.length) throw new Error(`${poster.id}: ${wrong.join(', ')}`);
 
-  const asset = await upload(link, `${kind === 'post' ? 'posters' : 'stories'}/${poster.id}.jpg`);
-  const { createPost } = await ask(link, `mutation($input: CreatePostInput!) {
-    createPost(input: $input) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }`, {
-    input: {
-      channelId: link.channel,
-      mode: 'shareNow',
-      schedulingType: 'automatic',
-      ...(kind === 'post' && { text: caption }),
-      assets: [{ image: { id: asset, metadata: { altText: poster.alt } } }],
-      metadata: { instagram: { type: kind, shouldShareToFeed: kind === 'post' } },
-    },
-  });
-  if (!createPost.post) throw new Error(`Buffer: ${createPost.message ?? 'did not take the post'}`);
-
-  // Few checks on purpose: the free plan allows about 1000 requests a month.
-  let post = createPost.post;
-  for (const seconds of [30, 90]) {
-    if (['sent', 'error'].includes(post.status)) break;
-    await wait(seconds * 1000);
-    ({ post } = await ask(link, 'query($id: PostId!) { post(input: { id: $id }) { id status externalLink error { message } } }', { id: post.id }));
+    // If an earlier run could not save what it did, take that over.
+    const when = (p) => Date.parse(p.dueAt ?? p.createdAt);
+    const twin = known.find((p) => p.status !== 'error' && !seen.has(p.id) && (kind === 'post'
+      ? p.text.trim() === caption.trim()
+      : last && !p.text.trim() && when(p) > last + minute)); // Stories have no words.
+    let id = twin?.id;
+    if (!twin) {
+      const asset = await upload(link, `${kind === 'post' ? 'posters' : 'stories'}/${poster.id}.jpg`);
+      const { createPost } = await ask(link, `mutation($input: CreatePostInput!) {
+        createPost(input: $input) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }`, {
+        input: {
+          channelId: link.channel,
+          mode: 'customScheduled',
+          dueAt: slot.toISOString(),
+          schedulingType: 'automatic',
+          ...(kind === 'post' && { text: caption }),
+          assets: [{ image: { id: asset, metadata: { altText: poster.alt } } }],
+          metadata: { instagram: { type: kind, shouldShareToFeed: kind === 'post' } },
+        },
+      });
+      if (!createPost.post) throw new Error(`Buffer: ${createPost.message ?? 'did not take the post'}`);
+      id = createPost.post.id;
+    }
+    seen.add(id);
+    const at = twin ? new Date(when(twin)) : slot;
+    remember(posted, { ...turn, media: id }, at, config.timezone);
+    save();
+    done.push({ ...turn, at, found: Boolean(twin) });
   }
-  if (post.status === 'error') throw new Error(`Instagram refused it: ${post.error?.message ?? 'no reason given'}`);
-  return { ...turn, media: post.id, url: post.externalLink, status: post.status };
+
+  // Say once when Instagram refused something that was lined up earlier.
+  const failed = known.filter((p) => p.status === 'error').flatMap((p) => Object.entries(posted)
+    .filter(([, was]) => [was.media, was.story].includes(p.id) && !was.failed?.includes(p.id)).map(([name]) => ({ name, p })));
+  for (const { name, p } of failed) posted[name].failed = [...(posted[name].failed ?? []), p.id];
+  if (failed.length) save();
+  return { done, failed: failed.map(({ name, p }) => `${name}: ${p.error?.message ?? 'no reason given'}`) };
 }
 
 if (process.argv[1]?.endsWith('buffer.mjs') && process.argv[2] === 'whoami') {

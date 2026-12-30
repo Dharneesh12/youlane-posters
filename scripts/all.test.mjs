@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import test from 'node:test';
-import { captionFor, nextPoster, problems, read, root, today } from './lib.mjs';
-import { publish, remember } from './publish.mjs';
+import { captionFor, nextPoster, problems, read, remember, root, today } from './lib.mjs';
+import { planWithBuffer } from './buffer.mjs';
+import { publish } from './publish.mjs';
 import { accept, firstGood, titles } from './trends.mjs';
 
 const queue = read('queue.json');
@@ -165,58 +166,73 @@ test('a busy model hands over to the next', async () => {
   await assert.rejects(firstGood(['a', 'b'], async (n) => answers[n]()), /No free model/);
 });
 
-function buffer({ posts = [], atLimit = false, states = ['sent'], refuse, posted = {}, now = noon } = {}) {
+
+function buffer({ posts = [], refuse, posted = {}, now = noon } = {}) {
   const sent = [];
+  let n = 0;
   const fetch = async (url, { body, headers }) => {
     assert.equal(headers.Authorization, 'Bearer k');
     const reply = (json) => ({ ok: true, status: 200, json: async () => json });
-    if (url.includes('uploads.')) {
-      sent.push(['file', headers['Upload-Metadata'].split(',').map((p) => atob(p.split(' ')[1]))]);
-      return reply({ id: 'pic', status: 'ready' });
-    }
+    if (url.includes('uploads.')) return reply({ id: atob(headers['Upload-Metadata'].split(',')[0].split(' ')[1]) });
     const { query, variables } = JSON.parse(body);
     if (query.includes('createPost')) {
-      sent.push(['post', variables.input]);
-      return reply({ data: { createPost: refuse ? { message: refuse } : { post: { id: 'b1', status: 'sending' } } } });
+      sent.push(variables.input);
+      return reply({ data: { createPost: refuse ? { message: refuse } : { post: { id: `b${now.getTime()}-${n++}`, status: 'scheduled' } } } });
     }
-    if (query.includes('dailyPostingLimits'))
-      return reply({ data: { dailyPostingLimits: [{ isAtLimit: atLimit, limit: 50 }], posts: { edges: posts.map((node) => ({ node })) } } });
-    const status = states.shift();
-    return reply({ data: { post: { id: 'b1', status, externalLink: 'https://x.test/p', error: status === 'error' ? { message: 'bad picture' } : null } } });
+    return reply({ data: { posts: { edges: posts.map((node) => ({ node })) } } });
   };
-  return { sent, args: { buffer: { key: 'k', org: 'o', channel: 'c' }, queue, posted, config, now, fetch, wait: async () => {} } };
+  let saves = 0;
+  return { sent, posted, saves: () => saves, args: { link: { key: 'k', org: 'o', channel: 'c', fetch }, queue, posted, config, now, save: () => saves++ } };
 }
-const once = { '01-hello': { day: '2027-02-01', at: noon.toISOString(), media: 'm' } };
+const once = () => ({ '01-hello': { day: '2027-02-01', at: noon.toISOString(), media: 'm' } });
 
-test('Buffer publishes a poster, then its story', async () => {
-  const a = buffer();
-  const first = await publish(a.args);
-  assert.deepEqual([first.kind, first.media, first.url], ['post', 'b1', 'https://x.test/p']);
-  assert.deepEqual(a.sent[0], ['file', ['01-hello.jpg', 'o']]);
-  const input = a.sent[1][1];
-  assert.equal(input.text, captionFor(queue[0], config));
-  assert.deepEqual(input.metadata.instagram, { type: 'post', shouldShareToFeed: true });
-  assert.deepEqual([input.mode, input.schedulingType, input.assets[0].image.id], ['shareNow', 'automatic', 'pic']);
-  const b = buffer({ posted: once, now: later(30) });
-  assert.equal((await publish(b.args)).kind, 'story');
-  assert.equal(b.sent[1][1].metadata.instagram.type, 'story');
-  assert.ok(!('text' in b.sent[1][1]));
+test('Buffer gets the next hours, 30 minutes apart, taking turns', async () => {
+  const b = buffer({ posted: once(), now: later(40) });
+  const { done } = await planWithBuffer(b.args);
+  assert.equal(done.length, 8);
+  assert.equal(b.saves(), 8);
+  assert.deepEqual(done.map((d) => d.kind).slice(0, 3), ['story', 'post', 'story']);
+  assert.equal(b.sent[0].dueAt, later(42).toISOString());
+  for (let i = 1; i < 8; i++) assert.equal(Date.parse(b.sent[i].dueAt) - Date.parse(b.sent[i - 1].dueAt), 30 * 60000);
+  assert.ok(!('text' in b.sent[0]));
+  assert.deepEqual(b.sent[0].metadata.instagram, { type: 'story', shouldShareToFeed: false });
+  assert.equal(b.sent[0].assets[0].image.id, '01-hello.jpg');
+  assert.deepEqual(b.sent[1].metadata.instagram, { type: 'post', shouldShareToFeed: true });
+  assert.deepEqual([b.sent[1].mode, b.sent[1].schedulingType], ['customScheduled', 'automatic']);
+  // Straight after, there is nothing to add.
+  assert.equal((await planWithBuffer(buffer({ posted: b.posted, now: later(41) }).args)).done.length, 0);
 });
 
-test('Buffer never posts twice, and stops at the limit', async () => {
-  const createdAt = later(-60).toISOString();
-  const twin = buffer({ posts: [{ id: 'x', text: captionFor(queue[0], config), status: 'sent', createdAt }] });
-  assert.equal((await publish(twin.args)).found, true);
-  const story = buffer({ posted: once, now: later(60), posts: [{ id: 'x', text: '', status: 'sent', createdAt: later(30).toISOString() }] });
-  assert.equal((await publish(story.args)).found, true);
-  const full = buffer({ atLimit: true });
-  assert.match((await publish(full.args)).skipped, /limit/);
-  for (const x of [twin, story, full]) assert.equal(x.sent.length, 0);
+test('Buffer: late, early and missed runs never repeat or crowd', async () => {
+  const posted = once(), all = [];
+  for (let m = 5; m < 6 * 24 * 60; m += [3, 200, 31, 300, 75][m % 5]) {
+    const b = buffer({ posted, now: later(m) });
+    await planWithBuffer(b.args);
+    all.push(...b.sent);
+  }
+  const names = all.map((s) => `${s.metadata.instagram.type} ${s.assets[0].image.id}`);
+  assert.equal(new Set(names).size, names.length);
+  const due = all.map((s) => Date.parse(s.dueAt));
+  for (let i = 1; i < due.length; i++) assert.ok(due[i] - due[i - 1] >= 30 * 60000);
+  assert.ok(names.length > 130);
 });
 
-test('Buffer problems are reported, and a refused poster is tried again', async () => {
-  await assert.rejects(publish(buffer({ refuse: 'No such channel' }).args), /No such channel/);
-  await assert.rejects(publish(buffer({ states: ['error'] }).args), /bad picture/);
-  const again = buffer({ posts: [{ id: 'x', text: captionFor(queue[0], config), status: 'error', createdAt: noon.toISOString() }] });
-  assert.equal((await publish(again.args)).media, 'b1');
+test('Buffer: takes over what an earlier run could not save', async () => {
+  const dueAt = later(30).toISOString();
+  const story = buffer({ posted: once(), now: later(20), posts: [{ id: 'x', text: '', status: 'scheduled', createdAt: later(1).toISOString(), dueAt }] });
+  const { done } = await planWithBuffer(story.args);
+  assert.deepEqual([done[0].kind, done[0].found, done[0].at.toISOString()], ['story', true, dueAt]);
+  assert.equal(done.filter((d) => d.found).length, 1);
+  const twin = buffer({ posts: [{ id: 'x', text: captionFor(queue[0], config), status: 'sent', createdAt: later(-60).toISOString() }] });
+  assert.equal((await planWithBuffer(twin.args)).done[0].found, true);
+});
+
+test('Buffer: problems are reported, a later refusal only once', async () => {
+  const no = buffer({ refuse: 'No such channel' });
+  await assert.rejects(planWithBuffer(no.args), /No such channel/);
+  assert.equal(no.saves(), 0);
+  const posts = [{ id: 'm', text: 'x', status: 'error', createdAt: noon.toISOString(), error: { message: 'bad picture' } }];
+  const posted = once();
+  assert.deepEqual((await planWithBuffer(buffer({ posted, posts, now: later(5) }).args)).failed, ['01-hello: bad picture']);
+  assert.deepEqual((await planWithBuffer(buffer({ posted, posts, now: later(6) }).args)).failed, []);
 });

@@ -34,6 +34,13 @@ export function nextTurn(queue, posted, day) {
   return poster && { kind: 'post', poster };
 }
 
+/** Notes a finished turn in what posted.json holds. */
+export function remember(posted, { kind, poster, media }, now, zone) {
+  posted[poster.id] = kind === 'post'
+    ? { day: today(zone, now), at: now.toISOString(), media }
+    : { ...posted[poster.id], storyAt: now.toISOString(), story: media };
+}
+
 export function captionFor(poster, config) {
   const tags = [...new Set([...config.hashtags, ...poster.tags])].map((t) => '#' + t);
   return `${poster.caption}\n\n${config.captionEnd}\n\n${tags.join(' ')}`;
