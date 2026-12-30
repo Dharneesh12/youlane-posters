@@ -28,7 +28,7 @@ else {
   if (!createPost.post) throw new Error(`Buffer: ${createPost.message ?? 'did not take the reel'}`);
   id = createPost.post.id;
 }
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 90; i++) {
   const { post } = await ask(link, 'query($id: PostId!) { post(input: { id: $id }) { status externalLink error { message } } }', { id });
   if (post.status === 'error') throw new Error(`Instagram refused the reel: ${post.error?.message ?? 'no reason given'}`);
   if (post.status === 'sent') { console.log('Published:', post.externalLink); process.exit(0); }
