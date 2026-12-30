@@ -1,0 +1,35 @@
+name: Make new posters from trends
+on:
+  schedule:
+    - cron: '41 4 * * 0' # Sundays, 10:11 in India
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: posters
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npx playwright install --with-deps chromium-headless-shell
+      - run: node scripts/trends.mjs
+        env:
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+      - run: npm run render && npm test
+      - name: Save, or ask for approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO_APPROVE: ${{ vars.AUTO_APPROVE }}
+        run: |
+          git config user.name "poster-bot"
+          git config user.email "poster-bot@users.noreply.github.com"
+          git add queue.json posters stories
+          if [ "$AUTO_APPROVE" = "yes" ]; then
+            git commit -m "New posters"; git pull --rebase; git push; exit 0
+          fi
+          BRANCH="posters-$(date +%F-%H%M)"
+          git checkout -b "$BRANCH"; git commit -m "New posters"; git push -u origin "$BRANCH"
+          gh pr create --title "New posters to approve" --body "Open Files changed to see the posters and captions. Merge to add them to the queue, or close to drop them."

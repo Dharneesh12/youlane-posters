@@ -1,0 +1,15 @@
+{
+  "name": "youlane-posters",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "trends": "node scripts/trends.mjs",
+    "schedule": "node scripts/schedule.mjs",
+    "post": "node scripts/publish.mjs",
+    "test": "node --test scripts/all.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

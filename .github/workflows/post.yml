@@ -1,0 +1,39 @@
+name: Post the next poster or story
+on:
+  schedule:
+    - cron: '7,37 * * * *' # Every 30 minutes, away from the busy full hour
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: posters
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Post
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          BUFFER_ORG: ${{ vars.BUFFER_ORG }}
+          BUFFER_CHANNEL: ${{ vars.BUFFER_CHANNEL }}
+          IMAGE_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
+        run: node scripts/publish.mjs
+      - name: Remember what was posted
+        run: |
+          git config user.name "poster-bot"
+          git config user.email "poster-bot@users.noreply.github.com"
+          git add posted.json
+          git diff --cached --quiet || { git commit -m "Posted"; for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1; }
+      - name: Renew the Instagram token on Mondays
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        if: ${{ env.GH_TOKEN != '' && env.IG_TOKEN != '' }}
+        run: |
+          [ "$(date +%u%H)" = 104 ] || exit 0 # One hour a week
+          NEW="$(node scripts/refresh.mjs)"
+          echo "::add-mask::$NEW"
+          printf %s "$NEW" | gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY"

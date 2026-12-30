@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "01-hello",
+    "layout": "phone",
+    "skin": "spell",
+    "screen": "today",
+    "headline": "Small habits. A little *magic.*",
+    "sub": "Every habit you finish lights a star.",
+    "caption": "Meet Youlane, a habit and gym tracker where every habit you finish lights a star. Finish them all and the constellation is complete.\n\nWhich habit would be your first star?",
+    "tags": [
+      "habits",
+      "appdesign",
+      "selfimprovement"
+    ],
+    "alt": "Poster: Small habits. A little magic. A phone shows the Youlane habit list under a glowing constellation."
+  },
+  {
+    "id": "02-keep-one",
+    "until": "2026-12-31",
+    "layout": "type",
+    "skin": "bloom",
+    "headline": "Keep *one* thing from 2026.",
+    "sub": "Then build the next one on top.",
+    "caption": "You don't need a whole new you on Friday. Pick one thing that worked this year and keep it.\n\nWhat are you keeping from 2026?",
+    "tags": [
+      "newyear",
+      "2026recap",
+      "habits"
+    ],
+    "alt": "Text poster: Keep one thing from 2026. Then build the next one on top."
+  },
+  {
+    "id": "15-castle",
+    "layout": "scene",
+    "scene": "castle",
+    "headline": "Magic is just *practice.*",
+    "sub": "Say it daily until it works.",
+    "caption": "Every spell looks impossible until you've done it a hundred times. Habits work the same way.\n\nWhat are you practising this month?",
+    "tags": [
+      "magicalvibes",
+      "fantasyart",
+      "dailyhabits"
+    ],
+    "alt": "Illustrated poster: a castle with glowing windows in front of a huge moon, beside a lake. Text: Magic is just practice."
+  },
+  {
+    "id": "16-squad",
+    "layout": "scene",
+    "scene": "squad",
+    "headline": "Small habits. Big *team-up.*",
+    "sub": "Each one covers for the others.",
+    "caption": "Sleep helps the lifting. Lifting helps the sleep. Water helps everything. Small habits are stronger as a team.\n\nWho's on your team?",
+    "tags": [
+      "superhero",
+      "comicart",
+      "healthyhabits"
+    ],
+    "alt": "Comic-style poster: five bright panels showing Lift, Drink, Read, Sleep and Walk. Text: Small habits. Big team-up."
+  },
+  {
+    "id": "03-beat-last-time",
+    "layout": "phone",
+    "skin": "iron",
+    "screen": "workout",
+    "headline": "Beat *last time.*",
+    "sub": "See your last set. Add one rep.",
+    "caption": "Last time: 62.5 kg for 8. Today: 62.5 kg for 9.\n\nYoulane shows what you lifted last time and suggests the next step, so you never have to guess at the rack.\n\nWhat lift are you working on?",
+    "tags": [
+      "gymtracker",
+      "progressiveoverload",
+      "strengthtraining"
+    ],
+    "alt": "Poster: Beat last time. A phone shows a bench press log with the previous set beside the new one."
+  },
+  {
+    "id": "17-potions",
+    "layout": "scene",
+    "scene": "potions",
+    "headline": "Brewed *daily.*",
+    "sub": "Water. Sleep. Steps. Repeat.",
+    "caption": "The recipe isn't secret: water, sleep and steps. The hard part is brewing it every day.\n\nWhich one are you running low on?",
+    "tags": [
+      "potions",
+      "fantasyart",
+      "selfcare"
+    ],
+    "alt": "Illustrated poster: three glowing potion bottles labelled Water, Sleep and Steps. Text: Brewed daily."
+  },
+  {
+    "id": "04-nobodys-business",
+    "layout": "type",
+    "skin": "track",
+    "headline": "Your habits are *nobody's* business.",
+    "sub": "No account. No ads. Saved on your phone.",
+    "caption": "Youlane has no sign-up, no ads and no tracking. Your habits, workouts and notes are saved on your phone.\n\nWould you use more apps if they skipped the sign-up?",
+    "tags": [
+      "privacy",
+      "nosignup",
+      "indieapp"
+    ],
+    "alt": "Text poster: Your habits are nobody's business. No account. No ads. Saved on your phone."
+  },
+  {
+    "id": "19-candles",
+    "layout": "scene",
+    "scene": "candles",
+    "headline": "Six nights lit. *One* to go.",
+    "sub": "Finish the week.",
+    "caption": "Six days done. The seventh is only small because of the six before it.\n\nWhat are you finishing tonight?",
+    "tags": [
+      "cosyvibes",
+      "fantasyart",
+      "consistency"
+    ],
+    "alt": "Illustrated poster: seven floating candles, one for each day. Six are lit. Text: Six nights lit. One to go."
+  },
+  {
+    "id": "05-new-year",
+    "from": "2027-01-01",
+    "until": "2027-01-02",
+    "layout": "sky",
+    "skin": "spell",
+    "headline": "New year. One star at a *time.*",
+    "sub": "Happy 2027.",
+    "caption": "Happy new year. The sky starts dark for everyone. Light one star today and another tomorrow.\n\nWhat's your first one?",
+    "tags": [
+      "happynewyear",
+      "newyear2027",
+      "habits"
+    ],
+    "alt": "Poster of a night sky with one bright star in a faint constellation: New year. One star at a time. Happy 2027."
+  },
+  {
+    "id": "18-rooftop",
+    "layout": "scene",
+    "scene": "rooftop",
+    "headline": "Every hero has a *routine.*",
+    "sub": "The cape is optional.",
+    "caption": "Nobody films the boring part: the early nights, the warm-ups, the same three exercises. That's the part that works.\n\nWhat's in your routine?",
+    "tags": [
+      "superhero",
+      "comicart",
+      "gymmotivation"
+    ],
+    "alt": "Comic-style poster: a hero in a yellow cape on a rooftop at sunrise. Text: Every hero has a routine."
+  },
+  {
+    "id": "06-ten-minutes",
+    "layout": "type",
+    "skin": "iron",
+    "headline": "10 minutes *counts.*",
+    "sub": "Short workouts are still workouts.",
+    "caption": "Short sessions are one of the big fitness ideas for 2027, and we like it. Ten minutes on a busy day beats zero.\n\nWhat can you do in ten minutes?",
+    "tags": [
+      "fitnessmicrodosing",
+      "shortworkout",
+      "2027fitness"
+    ],
+    "alt": "Text poster: 10 minutes counts. Short workouts are still workouts."
+  },
+  {
+    "id": "20-origin",
+    "layout": "scene",
+    "scene": "origin",
+    "headline": "Every origin story needs *one.*",
+    "sub": "Yours can be today.",
+    "caption": "It doesn't have to be a Monday. It doesn't have to be January. Day 1 is whichever day you start.\n\nWhat would your day 1 be?",
+    "tags": [
+      "popart",
+      "comicart",
+      "dayone"
+    ],
+    "alt": "Pop-art poster: a comic burst with the words Day 1. Text: Every origin story needs one."
+  },
+  {
+    "id": "07-enough",
+    "layout": "type",
+    "skin": "aurora",
+    "headline": "Make it the year of *enough.*",
+    "sub": "Three habits you keep beat thirty you don't.",
+    "caption": "You don't have to optimise everything. Choose a few things that matter, do them often, and let the rest go.\n\nName your three.",
+    "tags": [
+      "slowliving",
+      "enough",
+      "habits"
+    ],
+    "alt": "Text poster: Make it the year of enough. Three habits you keep beat thirty you don't."
+  },
+  {
+    "id": "21-pixel",
+    "layout": "scene",
+    "scene": "pixel",
+    "headline": "No loot. No boss. *Just reps.*",
+    "sub": "The slowest game you'll ever win.",
+    "caption": "No cheat codes for this one. Show up, lift, rest, repeat.\n\nWhat's your next rep?",
+    "tags": [
+      "pixelart",
+      "retrogaming",
+      "gymlife"
+    ],
+    "alt": "Pixel-art poster: a pink dumbbell under three hearts. Text: No loot. No boss. Just reps."
+  },
+  {
+    "id": "08-come-back",
+    "from": "2027-01-07",
+    "until": "2027-01-11",
+    "layout": "type",
+    "skin": "bloom",
+    "headline": "Missed a day? *Come back.*",
+    "sub": "Today is the only one that matters.",
+    "caption": "This is the week a lot of new year plans fade. Missing one day is normal. Coming back is the habit.\n\nTell someone who needs to hear it.",
+    "tags": [
+      "quittersday",
+      "keepgoing",
+      "habits"
+    ],
+    "alt": "Text poster: Missed a day? Come back. Today is the only one that matters."
+  },
+  {
+    "id": "22-glass",
+    "layout": "scene",
+    "scene": "glass",
+    "headline": "Quiet *wins* count.",
+    "sub": "Nobody clapped. Do it anyway.",
+    "caption": "A glass of water. The stairs. One page. None of it makes a good story, and all of it adds up.\n\nWhat was your quiet win today?",
+    "tags": [
+      "smallwins",
+      "softlife",
+      "dailyhabits"
+    ],
+    "alt": "Poster with frosted-glass cards: Drank water, Took the stairs, Read a page, Slept on time. Text: Quiet wins count."
+  },
+  {
+    "id": "09-rest-days",
+    "layout": "phone",
+    "skin": "aurora",
+    "screen": "aurora",
+    "headline": "Rest days *don't* break streaks.",
+    "sub": "Skip a day on purpose. Keep your run.",
+    "caption": "Recovery is part of the plan. In Youlane you can mark a rest day and your streak stays.\n\nWhen is your rest day?",
+    "tags": [
+      "restday",
+      "recovery",
+      "streak"
+    ],
+    "alt": "Poster: Rest days don't break streaks. A phone shows the Youlane habit list in calm green."
+  },
+  {
+    "id": "23-orbit",
+    "layout": "scene",
+    "scene": "orbit",
+    "headline": "Same orbit. *Every day.*",
+    "sub": "Planets don't wait for motivation.",
+    "caption": "Motivation comes and goes. A planet just keeps going round. Pick a time, pick a place, and go again tomorrow.\n\nWhat time is your habit?",
+    "tags": [
+      "spaceart",
+      "discipline",
+      "routine"
+    ],
+    "alt": "Poster: a glowing pink and orange planet with rings and small moons. Text: Same orbit. Every day."
+  },
+  {
+    "id": "10-plates",
+    "layout": "phone",
+    "skin": "track",
+    "screen": "plates",
+    "headline": "Plate maths? *Done.*",
+    "sub": "Type the weight. See what goes on the bar.",
+    "caption": "Nobody wants to do sums between sets. Type the total and Youlane shows the plates for each side, in kg or lb.\n\nBe honest: have you ever loaded the bar wrong?",
+    "tags": [
+      "gymlife",
+      "platemath",
+      "barbell"
+    ],
+    "alt": "Poster: Plate maths? Done. A phone shows the plate calculator with a drawing of a loaded bar."
+  },
+  {
+    "id": "24-sunrise",
+    "layout": "scene",
+    "scene": "sunrise",
+    "headline": "Main character *mornings.*",
+    "sub": "Same alarm. Better story.",
+    "caption": "You don't need a 5 am routine. You need one good thing you do before the day gets loud.\n\nWhat's yours?",
+    "tags": [
+      "maincharacter",
+      "retrowave",
+      "morningroutine"
+    ],
+    "alt": "Retro neon poster: a striped sun over a road and mountains. Text: Main character mornings."
+  },
+  {
+    "id": "11-pick-a-mood",
+    "layout": "trio",
+    "skin": "spell",
+    "screens": [
+      "bloom",
+      "today",
+      "iron"
+    ],
+    "headline": "One app. *Five* moods.",
+    "sub": "Spellbound, Track, Iron, Aurora, Bloom.",
+    "caption": "Starlight, race track, molten steel, northern lights or petals. Each theme changes the colours, the words and the ranks you earn.\n\nWhich one is you?",
+    "tags": [
+      "appdesign",
+      "uidesign",
+      "aesthetic"
+    ],
+    "alt": "Poster: One app. Five moods. Three phones show the same habit list in pink, purple and orange themes."
+  },
+  {
+    "id": "12-eighty",
+    "layout": "type",
+    "skin": "track",
+    "headline": "Train for the *80-year-old* you.",
+    "sub": "They will want strong legs.",
+    "caption": "Forget beach season. Carrying your own shopping at 80 is the real goal.\n\nWhat do you want to still be doing at 80?",
+    "tags": [
+      "longevity",
+      "strengthtraining",
+      "healthyageing"
+    ],
+    "alt": "Text poster: Train for the 80-year-old you. They will want strong legs."
+  },
+  {
+    "id": "13-plans",
+    "layout": "phone",
+    "skin": "bloom",
+    "screen": "plans",
+    "headline": "Day one, *sorted.*",
+    "sub": "Five ready-made plans, or build your own.",
+    "caption": "New to the gym? Start with a full body plan. Training at home? There's one with no equipment.\n\nSave this for your first day.",
+    "tags": [
+      "gymbeginner",
+      "workoutplan",
+      "homeworkout"
+    ],
+    "alt": "Poster: Day one, sorted. A phone shows ready-made workout plans."
+  },
+  {
+    "id": "14-no-feed",
+    "layout": "type",
+    "skin": "spell",
+    "headline": "No feed. No followers. *Just you.*",
+    "sub": "The only person to beat is last week's you.",
+    "caption": "Yes, we see the irony of posting this here.\n\nYoulane has no feed and no followers. Open it, tick it off, get on with your day.",
+    "tags": [
+      "digitalwellbeing",
+      "lessscrolling",
+      "habits"
+    ],
+    "alt": "Text poster: No feed. No followers. Just you."
+  },
+  {
+    "id": "25-every-route",
+    "layout": "phone",
+    "skin": "aurora",
+    "screen": "run",
+    "headline": "Every route, *drawn.*",
+    "sub": "Runs, walks, hikes and rides.",
+    "caption": "Record a run and watch the route draw itself. Distance, pace and splits are all there when you stop.\n\nWhere does your usual route go?",
+    "tags": [
+      "running",
+      "runtracker",
+      "morningrun"
+    ],
+    "alt": "Poster: Every route, drawn. Runs, walks, hikes and rides. A phone shows a glowing running route with distance, time and pace."
+  },
+  {
+    "id": "26-keep-going",
+    "layout": "scene",
+    "scene": "castle",
+    "headline": "The tower took *years.*",
+    "sub": "You only need today's stone.",
+    "caption": "Nobody builds a castle in a weekend. Lay one stone today and another tomorrow.\n\nWhat stone are you laying today?",
+    "tags": [
+      "fantasyart",
+      "castlecore",
+      "consistency"
+    ],
+    "alt": "Poster: The tower took years. You only need today's stone. A moonlit castle on a hill above still water."
+  },
+  {
+    "id": "27-shoes-on",
+    "layout": "type",
+    "skin": "iron",
+    "headline": "Just put your *shoes* on.",
+    "sub": "The rest tends to follow.",
+    "caption": "On the hard days, shrink the goal until it is almost silly. Shoes on. Door open. See what happens.\n\nWhat is your smallest first step?",
+    "tags": [
+      "motivation",
+      "gymlife",
+      "smallsteps"
+    ],
+    "alt": "Text poster: Just put your shoes on. The rest tends to follow."
+  },
+  {
+    "id": "28-note-it",
+    "layout": "phone",
+    "skin": "spell",
+    "screen": "notes",
+    "headline": "Write it down. *Tick it off.*",
+    "sub": "Notes and lists, next to your habits.",
+    "caption": "Shopping lists, race plans, gym cues. Youlane now has notes with checklists, colours, tags and reminders. They stay on your phone.\n\nWhat is on your list today?",
+    "tags": [
+      "notetaking",
+      "checklist",
+      "planner"
+    ],
+    "alt": "Poster: Write it down. Tick it off. Notes and lists, next to your habits. A phone shows colourful notes and checklists."
+  },
+  {
+    "id": "29-two-minutes",
+    "layout": "type",
+    "skin": "bloom",
+    "headline": "Got two *minutes?*",
+    "sub": "That is enough to start.",
+    "caption": "Two minutes of tidying. Two minutes of stretching. Starting small still counts as starting.\n\nWhat could you do in two minutes?",
+    "tags": [
+      "twominutes",
+      "tinyhabits",
+      "routine"
+    ],
+    "alt": "Text poster: Got two minutes? That is enough to start."
+  },
+  {
+    "id": "30-patience",
+    "layout": "scene",
+    "scene": "potions",
+    "headline": "The secret potion is *patience.*",
+    "sub": "Stir daily. Do not rush.",
+    "caption": "Some things only work slowly. Strength, sleep, a calm morning. Keep stirring.\n\nWhat are you being patient with?",
+    "tags": [
+      "potions",
+      "fantasyart",
+      "patience"
+    ],
+    "alt": "Poster: The secret potion is patience. Stir daily. Do not rush. Glowing potion bottles on a shelf."
+  },
+  {
+    "id": "31-where-to-start",
+    "layout": "phone",
+    "skin": "bloom",
+    "screen": "ideas",
+    "headline": "Not sure where to *start?*",
+    "sub": "Eight ready-made sets of habits.",
+    "caption": "Gentle morning, better sleep, get moving and more. Pick one set, or only the habits you like. Two or three are plenty.\n\nWhich would you pick first?",
+    "tags": [
+      "habitideas",
+      "newhabits",
+      "morningroutine"
+    ],
+    "alt": "Poster: Not sure where to start? Eight ready-made sets of habits. A phone shows a list of ready-made habit ideas."
+  },
+  {
+    "id": "32-slow-km",
+    "layout": "type",
+    "skin": "track",
+    "headline": "A slow kilometre is still a *kilometre.*",
+    "sub": "Nobody asks your pace.",
+    "caption": "Slow runs count. Walk breaks count. Getting out of the door counts most.\n\nFast or slow today?",
+    "tags": [
+      "slowrunning",
+      "runninglife",
+      "beginnerrunner"
+    ],
+    "alt": "Text poster: A slow kilometre is still a kilometre. Nobody asks your pace."
+  },
+  {
+    "id": "33-one-bright",
+    "layout": "sky",
+    "skin": "spell",
+    "headline": "Find your *one* bright thing.",
+    "sub": "Do it before anything else.",
+    "caption": "Some days have room for a single good thing. Pick it early and guard it.\n\nWhat is today's?",
+    "tags": [
+      "dailygoals",
+      "focus",
+      "stargazing"
+    ],
+    "alt": "Poster: Find your one bright thing. Do it before anything else. One large gold star among smaller ones."
+  },
+  {
+    "id": "34-show-up",
+    "layout": "scene",
+    "scene": "squad",
+    "headline": "Teams win by *showing up.*",
+    "sub": "So do you.",
+    "caption": "The strongest move is turning up again. On the good days, and on the ordinary ones.\n\nWho do you show up with?",
+    "tags": [
+      "comicart",
+      "superhero",
+      "teamwork"
+    ],
+    "alt": "Poster: Teams win by showing up. So do you. Five comic panels: lift, drink, read, sleep and walk."
+  },
+  {
+    "id": "35-tomorrow-you",
+    "layout": "type",
+    "skin": "spell",
+    "headline": "Be kind to *tomorrow* you.",
+    "sub": "Fill the bottle. Lay out the clothes.",
+    "caption": "One small favour tonight makes the morning easier. Tomorrow you will notice.\n\nWhat can you set up tonight?",
+    "tags": [
+      "eveningroutine",
+      "selfkindness",
+      "planahead"
+    ],
+    "alt": "Text poster: Be kind to tomorrow you. Fill the bottle. Lay out the clothes."
+  },
+  {
+    "id": "36-breathe",
+    "layout": "phone",
+    "skin": "spell",
+    "screen": "breathe",
+    "headline": "One minute. *Breathe.*",
+    "sub": "Nova will breathe with you.",
+    "caption": "Meet Nova, the little star who lives in Youlane. Open a breathing break, follow along, and get on with your day.\n\nWhen do you need a minute most?",
+    "tags": [
+      "breathingexercise",
+      "calm",
+      "mindfulminute"
+    ],
+    "alt": "Poster: One minute. Breathe. Nova will breathe with you. A phone shows a smiling star inside a breathing circle."
+  },
+  {
+    "id": "37-boring",
+    "layout": "type",
+    "skin": "aurora",
+    "headline": "Boring is *underrated.*",
+    "sub": "Same time. Same place. Again.",
+    "caption": "The routine nobody would film is usually the one that lasts.\n\nWhat is your most boring good habit?",
+    "tags": [
+      "routine",
+      "consistency",
+      "slowprogress"
+    ],
+    "alt": "Text poster: Boring is underrated. Same time. Same place. Again."
+  },
+  {
+    "id": "38-save-point",
+    "layout": "scene",
+    "scene": "pixel",
+    "headline": "Sleep is a *save point.*",
+    "sub": "Do not skip it.",
+    "caption": "You would never quit without saving. Get to bed and pick it up again tomorrow.\n\nWhat time is your save point?",
+    "tags": [
+      "pixelart",
+      "retrogaming",
+      "sleephabits"
+    ],
+    "alt": "Poster: Sleep is a save point. Do not skip it. Pixel art of a dumbbell and three hearts."
+  },
+  {
+    "id": "39-your-map",
+    "layout": "phone",
+    "skin": "track",
+    "screen": "heatmap",
+    "headline": "Look where you *have been.*",
+    "sub": "All your routes on one map.",
+    "caption": "Every walk, run and ride leaves a line. After a few months it turns into a map of your year.\n\nWhich street have you covered most?",
+    "tags": [
+      "heatmap",
+      "running",
+      "cycling"
+    ],
+    "alt": "Poster: Look where you have been. All your routes on one map. A phone shows many routes glowing on one map."
+  },
+  {
+    "id": "40-rest-between",
+    "layout": "type",
+    "skin": "iron",
+    "headline": "Rest is a *rep* too.",
+    "sub": "You grow between the sets.",
+    "caption": "Take the full rest. Drink some water. Then lift like you mean it.\n\nHow long do you rest between sets?",
+    "tags": [
+      "restday",
+      "strengthtraining",
+      "gymtips"
+    ],
+    "alt": "Text poster: Rest is a rep too. You grow between the sets."
+  },
+  {
+    "id": "41-less",
+    "layout": "type",
+    "skin": "bloom",
+    "headline": "Do *less.* Do it daily.",
+    "sub": "Three habits, not thirty.",
+    "caption": "A long list feels good for one evening. A short list feels good all year.\n\nWhat would you cross off?",
+    "tags": [
+      "minimalism",
+      "habits",
+      "simpleliving"
+    ],
+    "alt": "Text poster: Do less. Do it daily. Three habits, not thirty."
+  },
+  {
+    "id": "42-one-page",
+    "layout": "scene",
+    "scene": "candles",
+    "headline": "One page by *candlelight.*",
+    "sub": "Then one more, maybe.",
+    "caption": "Put the phone in another room and read a page. Just one. You are allowed to stop there.\n\nWhat are you reading?",
+    "tags": [
+      "cosyreading",
+      "bookish",
+      "slowevenings"
+    ],
+    "alt": "Poster: One page by candlelight. Then one more, maybe. Rows of glowing candles in a dark hall."
+  },
+  {
+    "id": "43-log-it",
+    "layout": "phone",
+    "skin": "iron",
+    "screen": "gym",
+    "headline": "Your *logbook*, minus the paper.",
+    "sub": "Routines, sets and rest timer.",
+    "caption": "Log every set, rest with a timer, and see what you lifted last time. Over 70 exercises, plus any you add.\n\nPaper, phone or memory?",
+    "tags": [
+      "gymlog",
+      "liftinglife",
+      "workouttracker"
+    ],
+    "alt": "Poster: Your logbook, minus the paper. Routines, sets and rest timer. A phone shows the Youlane gym page."
+  },
+  {
+    "id": "44-not-monday",
+    "layout": "type",
+    "skin": "spell",
+    "headline": "It does not have to be *Monday.*",
+    "sub": "Wednesday works fine.",
+    "caption": "There is no special day for starting. There is only the one you are in.\n\nWhat can you start on a Wednesday?",
+    "tags": [
+      "startnow",
+      "motivation",
+      "habits"
+    ],
+    "alt": "Text poster: It does not have to be Monday. Wednesday works fine."
+  },
+  {
+    "id": "45-night-shift",
+    "layout": "scene",
+    "scene": "rooftop",
+    "headline": "Heroes *stretch* first.",
+    "sub": "Even at midnight.",
+    "caption": "Five minutes of stretching before the big leap. Your future knees say thanks.\n\nDo you stretch, honestly?",
+    "tags": [
+      "comicart",
+      "superhero",
+      "stretching"
+    ],
+    "alt": "Poster: Heroes stretch first. Even at midnight. An original hero on a city rooftop at night."
+  },
+  {
+    "id": "46-water-first",
+    "layout": "type",
+    "skin": "track",
+    "headline": "Water first. Then *coffee.*",
+    "sub": "Small order. Good morning.",
+    "caption": "Tie a new habit to one you already have. The kettle is on anyway, so drink a glass while you wait.\n\nWhat could you tie to your coffee?",
+    "tags": [
+      "habitstacking",
+      "morningroutine",
+      "hydration"
+    ],
+    "alt": "Text poster: Water first. Then coffee. Small order. Good morning."
+  },
+  {
+    "id": "47-earned",
+    "layout": "phone",
+    "skin": "spell",
+    "screen": "awards",
+    "headline": "You did that. *Frame it.*",
+    "sub": "Certificates for streaks and comebacks.",
+    "caption": "Seven days in a row. A first full day. A comeback after a break. Youlane makes a certificate for each one, and you choose whether to share it.\n\nWhat would yours say?",
+    "tags": [
+      "milestones",
+      "streak",
+      "achievement"
+    ],
+    "alt": "Poster: You did that. Frame it. Certificates for streaks and comebacks. A phone shows streak certificates."
+  },
+  {
+    "id": "48-outside",
+    "layout": "type",
+    "skin": "aurora",
+    "headline": "Go *outside.* That is the post.",
+    "sub": "Come back later. Or do not.",
+    "caption": "Ten minutes of daylight and no plan at all. We will still be here.\n\nWhere did you go?",
+    "tags": [
+      "touchgrass",
+      "getoutside",
+      "dailywalk"
+    ],
+    "alt": "Text poster: Go outside. That is the post. Come back later. Or do not."
+  },
+  {
+    "id": "49-small-pull",
+    "layout": "scene",
+    "scene": "orbit",
+    "headline": "Small pull. Big *orbit.*",
+    "sub": "Tiny things keep you going round.",
+    "caption": "Gravity is not loud. Neither is a habit. Both keep working when you are not looking.\n\nWhat quietly keeps you going?",
+    "tags": [
+      "spaceart",
+      "discipline",
+      "smallhabits"
+    ],
+    "alt": "Poster: Small pull. Big orbit. Tiny things keep you going round. A glowing planet with rings and moons."
+  },
+  {
+    "id": "50-week-moves",
+    "layout": "phone",
+    "skin": "aurora",
+    "screen": "move",
+    "headline": "A week that *moves.*",
+    "sub": "Set a goal in kilometres.",
+    "caption": "Pick a weekly distance and watch the ring fill up. Runs, walks, hikes and rides all count.\n\nWhat is your number this week?",
+    "tags": [
+      "weeklygoal",
+      "walking",
+      "running"
+    ],
+    "alt": "Poster: A week that moves. Set a goal in kilometres. A phone shows a weekly distance ring."
+  },
+  {
+    "id": "51-flowers",
+    "layout": "type",
+    "skin": "bloom",
+    "headline": "Nobody rushes a *garden.*",
+    "sub": "Water it. Wait.",
+    "caption": "You cannot shout at a seed. Do the small daily thing and let time do the rest.\n\nWhat are you growing?",
+    "tags": [
+      "growth",
+      "gardening",
+      "slowliving"
+    ],
+    "alt": "Text poster: Nobody rushes a garden. Water it. Wait."
+  },
+  {
+    "id": "52-light-days",
+    "layout": "type",
+    "skin": "iron",
+    "headline": "Light days still *count.*",
+    "sub": "You showed up.",
+    "caption": "Not every session is a record. Some days the win is walking in at all.\n\nHeavy or light today?",
+    "tags": [
+      "gymmotivation",
+      "showup",
+      "deload"
+    ],
+    "alt": "Text poster: Light days still count. You showed up."
+  },
+  {
+    "id": "53-tick",
+    "layout": "scene",
+    "scene": "glass",
+    "headline": "That tiny *tick* feels good.",
+    "sub": "You know the one.",
+    "caption": "Tap. Done. On to the next thing. It is a small feeling, and it brings you back tomorrow.\n\nWhat did you tick off today?",
+    "tags": [
+      "satisfying",
+      "todolist",
+      "dailyhabits"
+    ],
+    "alt": "Poster: That tiny tick feels good. You know the one. Glassy habit cards with ticks on a soft gradient."
+  },
+  {
+    "id": "54-more-than-ticks",
+    "layout": "trio",
+    "skin": "bloom",
+    "screens": [
+      "breathe",
+      "notes",
+      "move"
+    ],
+    "headline": "More than a *checklist.*",
+    "sub": "Breathe. Write. Move.",
+    "caption": "Habits, gym, routes, notes and breathing breaks in one app, all saved on your phone.\n\nWhich would you open first?",
+    "tags": [
+      "appdesign",
+      "wellbeing",
+      "allinone"
+    ],
+    "alt": "Poster: More than a checklist. Breathe. Write. Move. Three phones show breathing, notes and activity screens."
+  },
+  {
+    "id": "55-warm-up",
+    "layout": "type",
+    "skin": "track",
+    "headline": "Starting is the *hard* part.",
+    "sub": "After that it is just running.",
+    "caption": "The first five minutes always complain. Keep going until they get bored.\n\nWhen does it start to feel good?",
+    "tags": [
+      "runninghumour",
+      "runnersofinstagram",
+      "warmup"
+    ],
+    "alt": "Text poster: Starting is the hard part. After that it is just running."
+  },
+  {
+    "id": "56-plot-twist",
+    "layout": "scene",
+    "scene": "origin",
+    "headline": "Plot twist: you *kept going.*",
+    "sub": "Nobody saw that coming.",
+    "caption": "Week three is where most stories stop. Turn the page.\n\nWhat chapter are you on?",
+    "tags": [
+      "popart",
+      "comicart",
+      "keepgoing"
+    ],
+    "alt": "Poster: Plot twist: you kept going. Nobody saw that coming. Pop art burst in bright comic colours."
+  },
+  {
+    "id": "57-night-walk",
+    "layout": "sky",
+    "skin": "aurora",
+    "headline": "Look *up* tonight.",
+    "sub": "Take the long way home.",
+    "caption": "An evening walk needs no gear and no plan. Look up once on the way.\n\nCity sky or country sky?",
+    "tags": [
+      "nightwalk",
+      "eveningwalk",
+      "stargazing"
+    ],
+    "alt": "Poster: Look up tonight. Take the long way home. One large star shining among smaller ones."
+  },
+  {
+    "id": "58-why",
+    "layout": "type",
+    "skin": "spell",
+    "headline": "Know your *why.* Write it small.",
+    "sub": "Then stick it on the fridge.",
+    "caption": "A big goal needs a small reason. Playing with the kids. Climbing the stairs. Feeling awake.\n\nWhat is yours?",
+    "tags": [
+      "findyourwhy",
+      "goals",
+      "motivation"
+    ],
+    "alt": "Text poster: Know your why. Write it small. Then stick it on the fridge."
+  },
+  {
+    "id": "59-petals",
+    "layout": "phone",
+    "skin": "bloom",
+    "screen": "bloom",
+    "headline": "Soft theme. *Firm* habits.",
+    "sub": "Meet Bloom, one of five looks.",
+    "caption": "Peach, petals and gentle words. Same habits underneath.\n\nWould you pick soft or bold?",
+    "tags": [
+      "softaesthetic",
+      "uidesign",
+      "appdesign"
+    ],
+    "alt": "Poster: Soft theme. Firm habits. Meet Bloom, one of five looks. A phone shows the peach Bloom theme."
+  },
+  {
+    "id": "60-no-mirror",
+    "layout": "type",
+    "skin": "iron",
+    "headline": "Lift for the *stairs.*",
+    "sub": "And the shopping. And the suitcase.",
+    "caption": "Strong is useful. It opens jars, carries bags and lifts tired children.\n\nWhat does strong mean to you?",
+    "tags": [
+      "functionalfitness",
+      "strengthtraining",
+      "everydaystrong"
+    ],
+    "alt": "Text poster: Lift for the stairs. And the shopping. And the suitcase."
+  },
+  {
+    "id": "61-golden-hour",
+    "layout": "scene",
+    "scene": "sunrise",
+    "headline": "Golden hour is a *workout* time.",
+    "sub": "So is 11 at night.",
+    "caption": "The right time to train is the time you will really do.\n\nMorning or night?",
+    "tags": [
+      "retrowave",
+      "gymlife",
+      "goldenhour"
+    ],
+    "alt": "Poster: Golden hour is a workout time. So is 11 at night. A neon sunset over a glowing grid road."
+  },
+  {
+    "id": "62-phone-down",
+    "layout": "type",
+    "skin": "aurora",
+    "headline": "Phone *down.* Shoulders down.",
+    "sub": "Yes, after this post.",
+    "caption": "Drop your shoulders. Unclench your jaw. Look at something far away for a moment.\n\nBetter?",
+    "tags": [
+      "screenbreak",
+      "calm",
+      "mindfulness"
+    ],
+    "alt": "Text poster: Phone down. Shoulders down. Yes, after this post."
+  },
+  {
+    "id": "63-last-lap",
+    "layout": "type",
+    "skin": "track",
+    "headline": "Finish the *small* lap.",
+    "sub": "Big ones are made of them.",
+    "caption": "One street. One set. One glass. Count the small laps and the big one looks after itself.\n\nWhat lap are you on?",
+    "tags": [
+      "progress",
+      "running",
+      "smallwins"
+    ],
+    "alt": "Text poster: Finish the small lap. Big ones are made of them."
+  },
+  {
+    "id": "64-home-gym",
+    "layout": "phone",
+    "skin": "iron",
+    "screen": "plans",
+    "headline": "No gym? *No problem.*",
+    "sub": "There is a plan with no equipment.",
+    "caption": "A bit of floor is enough. Pick the no-equipment plan and start with what you have.\n\nWhere do you train at home?",
+    "tags": [
+      "homeworkout",
+      "noequipment",
+      "bodyweight"
+    ],
+    "alt": "Poster: No gym? No problem. There is a plan with no equipment. A phone shows ready-made workout plans."
+  },
+  {
+    "id": "65-say-no",
+    "layout": "type",
+    "skin": "bloom",
+    "headline": "No is a *habit* too.",
+    "sub": "Practise it gently.",
+    "caption": "Not every habit is something to add. In Youlane you can track the ones you are leaving behind as well.\n\nWhat are you saying no to?",
+    "tags": [
+      "boundaries",
+      "quittinghabits",
+      "selfcare"
+    ],
+    "alt": "Text poster: No is a habit too. Practise it gently."
+  },
+  {
+    "id": "66-hydrate",
+    "layout": "scene",
+    "scene": "potions",
+    "headline": "Potion of *plain water.*",
+    "sub": "Rare. Powerful. In your kitchen.",
+    "caption": "No bubbling, no smoke, no rare herbs. Fill a glass and drink it.\n\nHow many so far today?",
+    "tags": [
+      "potions",
+      "drinkwater",
+      "hydration"
+    ],
+    "alt": "Poster: Potion of plain water. Rare. Powerful. In your kitchen. Glowing potion bottles on a shelf."
+  },
+  {
+    "id": "67-again",
+    "layout": "type",
+    "skin": "spell",
+    "headline": "The magic word is *again.*",
+    "sub": "Say it tomorrow too.",
+    "caption": "Not perfect. Not faster. Again. It is the least exciting word in training and the most useful.\n\nWhat are you doing again tomorrow?",
+    "tags": [
+      "consistency",
+      "practice",
+      "habits"
+    ],
+    "alt": "Text poster: The magic word is again. Say it tomorrow too."
+  },
+  {
+    "id": "68-race-you",
+    "layout": "phone",
+    "skin": "aurora",
+    "screen": "run",
+    "headline": "Race the *old* you.",
+    "sub": "Same route. New time.",
+    "caption": "Run a route you have done before and see how you compare with last time. The only rival is you.\n\nWould you win today?",
+    "tags": [
+      "personalrecord",
+      "running",
+      "racing"
+    ],
+    "alt": "Poster: Race the old you. Same route. New time. A phone shows a glowing running route and pace."
+  },
+  {
+    "id": "69-sunday",
+    "layout": "type",
+    "skin": "iron",
+    "headline": "Sunday is for *planning.*",
+    "sub": "Five minutes. One list.",
+    "caption": "Look at the week, pick the days, pack the bag. Monday gets much easier to argue with.\n\nWhat is the plan this week?",
+    "tags": [
+      "sundayreset",
+      "weeklyplan",
+      "planner"
+    ],
+    "alt": "Text poster: Sunday is for planning. Five minutes. One list."
+  },
+  {
+    "id": "70-level",
+    "layout": "scene",
+    "scene": "pixel",
+    "headline": "You do not see the *XP bar.*",
+    "sub": "It is still filling.",
+    "caption": "Progress is often invisible for weeks. Keep playing.\n\nWhat level are you on?",
+    "tags": [
+      "pixelart",
+      "gamer",
+      "levelup"
+    ],
+    "alt": "Poster: You do not see the XP bar. It is still filling. Pixel art of a dumbbell and three hearts."
+  },
+  {
+    "id": "71-three-in-one",
+    "layout": "trio",
+    "skin": "spell",
+    "screens": [
+      "run",
+      "today",
+      "gym"
+    ],
+    "headline": "Habits. Gym. *Miles.*",
+    "sub": "One app, no sign-up.",
+    "caption": "Tick a habit, log a set, record a run. It all lives in one place, on your phone.\n\nWhich one is your thing?",
+    "tags": [
+      "habittracker",
+      "gymtracker",
+      "runtracker"
+    ],
+    "alt": "Poster: Habits. Gym. Miles. One app, no sign-up. Three phones show running, habit and gym screens."
+  },
+  {
+    "id": "72-goodnight",
+    "layout": "sky",
+    "skin": "spell",
+    "headline": "That is *enough* for today.",
+    "sub": "Lights out. Stars on.",
+    "caption": "You did what you could with the day you had. Put it down now.\n\nWhat went well today?",
+    "tags": [
+      "goodnight",
+      "eveningroutine",
+      "selfkindness"
+    ],
+    "alt": "Poster: That is enough for today. Lights out. Stars on. One large gold star among smaller ones."
+  }
+]
